@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Quote Generator</title></head>
+<body style="font-family: sans-serif; text-align:center; padding:20px;">
+<h1>Quote Generator</h1>
+<a href="/"><button style="padding:10px 20px;">Get New Quote</button></a>
+{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+{% if quote %}<h2>"{{ quote.text }}"</h2><p>- {{ quote.author }}</p>{% endif %}
+<hr><h3>History - Last 10</h3>
+{% for q in history %}<p>"{{ q[0] }}" - {{ q[1] }} <small>({{ q[2] }})</small></p>{% endfor %}
+</body>
+</html>
